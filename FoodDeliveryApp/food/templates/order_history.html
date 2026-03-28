@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5" style="max-width:900px">
+  <h3 class="fw-bold mb-4">📋 My Orders</h3>
+
+  {% for order in orders %}
+  <div class="card border-0 shadow-sm mb-3" style="border-radius:14px">
+    <div class="card-body">
+
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div>
+          <h5 class="fw-bold mb-0">Order #{{ order.id }}</h5>
+          <small class="text-muted">{{ order.created_at|date:"d M Y, h:i A" }}</small>
+        </div>
+        <div>
+          {% if order.paid %}
+          <span class="badge bg-success px-3 py-2">Paid</span>
+          {% else %}
+          <span class="badge bg-warning text-dark px-3 py-2">Pending</span>
+          {% endif %}
+          <span class="badge bg-info px-3 py-2 ms-1">{{ order.get_status_display }}</span>
+        </div>
+      </div>
+
+      <hr>
+
+      {% for item in order.items.all %}
+      <div class="d-flex justify-content-between mb-1">
+        <span>{{ item.food.name }} × {{ item.quantity }}</span>
+        <span>₹{{ item.price }}</span>
+      </div>
+      {% endfor %}
+
+      <hr>
+
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="fw-bold fs-5">Total: ₹{{ order.total_price }}</span>
+        <a href="{% url 'order_tracking' order.id %}" class="btn btn-sm btn-warning fw-semibold px-3">
+          Track Order →
+        </a>
+      </div>
+
+    </div>
+  </div>
+  {% empty %}
+  <div class="text-center mt-5">
+    <h4>No orders yet</h4>
+    <p class="text-muted">Start ordering your favorite food!</p>
+    <a href="{% url 'home' %}" class="btn btn-warning">Browse Food</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+  <div class="mb-4" style="background:linear-gradient(135deg,#fc8019,#ff9f45);color:white;padding:25px;border-radius:14px;">
+    <h3 class="fw-bold mb-1">{{ category.name }}</h3>
+    <p class="mb-0">Explore dishes in this category</p>
+  </div>
+
+  <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-4">
+    {% for food in foods %}
+    <div class="col">
+      <a href="{% url 'food_restaurants' food.id %}" class="text-decoration-none text-dark">
+      <div class="card food-card h-100 border-0 shadow-sm">
+        <img src="{{ food.image.url }}" class="card-img-top food-img">
+        <div class="card-body text-center">
+          <h6 class="fw-semibold text-truncate mb-1">{{ food.name }}</h6>
+          <p class="text-muted mb-2">₹{{ food.price }}</p>
+          <button class="btn btn-sm btn-warning w-100 fw-semibold">View Restaurant</button>
+        </div>
+      </div>
+      </a>
+    </div>
+    {% empty %}
+    <p class="text-muted">No food items in this category yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

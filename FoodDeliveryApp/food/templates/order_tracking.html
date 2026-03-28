@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Track Order #{{ order.id }}{% endblock %}
+
+{% block extra_css %}
+<style>
+.tracker-container { max-width:700px; margin:auto; }
+.step { display:flex; align-items:flex-start; gap:16px; position:relative; padding-bottom:30px; }
+.step:last-child { padding-bottom:0; }
+.step::before {
+  content:''; position:absolute; left:17px; top:36px; width:2px;
+  height:calc(100% - 36px); background:#e0e0e0;
+}
+.step:last-child::before { display:none; }
+.step.done::before { background:#48c479; }
+.step-circle {
+  width:36px; height:36px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; font-size:16px;
+  background:#e0e0e0; color:white; flex-shrink:0; z-index:1;
+}
+.step.done .step-circle { background:#48c479; }
+.step.active .step-circle { background:#fc8019; animation:pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(252,128,25,0.4)} 50%{box-shadow:0 0 0 10px rgba(252,128,25,0)} }
+.step-info h6 { margin-bottom:2px; }
+.step-info p { margin:0; font-size:13px; color:#888; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4 tracker-container">
+  <h3 class="fw-bold mb-2">📦 Order #{{ order.id }}</h3>
+  <p class="text-muted mb-4">Placed on {{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+  <!-- Order items summary -->
+  <div class="card border-0 shadow-sm mb-4 p-3" style="border-radius:14px">
+    {% for item in order.items.all %}
+    <div class="d-flex justify-content-between mb-2">
+      <span>{{ item.food.name }} × {{ item.quantity }}</span>
+      <span class="fw-semibold">₹{{ item.price }}</span>
+    </div>
+    {% endfor %}
+    <hr>
+    <div class="d-flex justify-content-between fw-bold">
+      <span>Total</span>
+      <span>₹{{ order.total_price }}</span>
+    </div>
+  </div>
+
+  <!-- Tracking steps -->
+  <div class="card border-0 shadow-sm p-4" style="border-radius:14px">
+    <h5 class="fw-bold mb-4">Order Status</h5>
+
+    {% with status=order.status %}
+
+    {% if status == 'cancelled' %}
+    <div class="alert alert-danger">This order has been cancelled.</div>
+    {% else %}
+
+    <div class="step {% if status == 'placed' %}active{% elif status != 'placed' %}done{% endif %}">
+      <div class="step-circle"><i class="bi bi-check-lg"></i></div>
+      <div class="step-info"><h6>Order Placed</h6><p>Your order has been received</p></div>
+    </div>
+
+    <div class="step {% if status == 'confirmed' %}active{% elif status == 'preparing' or status == 'out_for_delivery' or status == 'delivered' %}done{% endif %}">
+      <div class="step-circle"><i class="bi bi-shop"></i></div>
+      <div class="step-info"><h6>Confirmed</h6><p>Restaurant accepted your order</p></div>
+    </div>
+
+    <div class="step {% if status == 'preparing' %}active{% elif status == 'out_for_delivery' or status == 'delivered' %}done{% endif %}">
+      <div class="step-circle"><i class="bi bi-fire"></i></div>
+      <div class="step-info"><h6>Preparing</h6><p>Your food is being cooked</p></div>
+    </div>
+
+    <div class="step {% if status == 'out_for_delivery' %}active{% elif status == 'delivered' %}done{% endif %}">
+      <div class="step-circle"><i class="bi bi-bicycle"></i></div>
+      <div class="step-info"><h6>Out for Delivery</h6><p>Rider is on the way</p></div>
+    </div>
+
+    <div class="step {% if status == 'delivered' %}done{% endif %}">
+      <div class="step-circle"><i class="bi bi-house-check"></i></div>
+      <div class="step-info"><h6>Delivered</h6><p>Enjoy your meal!</p></div>
+    </div>
+
+    {% endif %}
+    {% endwith %}
+  </div>
+
+  <a href="{% url 'order_history' %}" class="btn btn-outline-dark mt-4">← Back to Orders</a>
+</div>
+{% endblock %}

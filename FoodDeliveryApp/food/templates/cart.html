@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Your Cart{% endblock %}
+
+{% block content %}
+
+<style>
+
+.cart-container{
+    max-width:900px;
+    margin:auto;
+}
+
+.cart-card{
+    border-radius:14px;
+    transition:0.3s;
+}
+
+.cart-card:hover{
+    box-shadow:0 10px 25px rgba(0,0,0,0.12);
+}
+
+.food-img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.qty-btn{
+    border:none;
+    width:32px;
+    height:32px;
+    font-size:18px;
+    font-weight:bold;
+    background:#f1f1f1;
+    border-radius:6px;
+}
+
+.qty-number{
+    font-weight:600;
+    padding:0 10px;
+}
+
+.cart-summary{
+    border-radius:14px;
+    background:#fff7f2;
+}
+
+.checkout-btn{
+    background:#fc8019;
+    border:none;
+    padding:12px;
+    color:white;
+    font-weight:600;
+    border-radius:8px;
+    width:100%;
+}
+
+.checkout-btn:hover{
+    background:#e96d0d;
+}
+
+</style>
+
+<div class="container mt-4 cart-container">
+
+<h3 class="mb-4 fw-bold">🛒 Your Cart</h3>
+
+{% if cart_items %}
+
+<div class="row">
+
+<!-- CART ITEMS -->
+<div class="col-lg-8">
+
+{% for item in cart_items %}
+
+<div class="card cart-card mb-3 border-0 shadow-sm">
+<div class="card-body">
+
+<div class="row align-items-center">
+
+<div class="col-md-2">
+<img src="{{ item.food.image.url }}" class="food-img">
+</div>
+
+<div class="col-md-4">
+<h6 class="fw-semibold">{{ item.food.name }}</h6>
+<p class="text-muted mb-0">₹{{ item.food.price }}</p>
+</div>
+
+<div class="col-md-3">
+
+<div class="d-flex align-items-center">
+
+<button class="qty-btn">
+<a href="{% url 'decrease_quantity' item.id %}" style="text-decoration:none">-</a>
+</button>
+
+<span class="qty-number">{{ item.quantity }}</span>
+
+<button class="qty-btn">
+<a href="{% url 'increase_quantity' item.id %}" style="text-decoration:none">+</a>
+</button>
+
+</div>
+
+</div>
+
+<div class="col-md-2">
+<strong>
+   
+₹{{ item.food.price|floatformat:2 }} × {{ item.quantity }}
+</strong>
+</div>
+
+<div class="col-md-1 text-end">
+<a href="#" class="text-danger">
+<i class="bi bi-trash"></i>
+</a>
+</div>
+
+</div>
+
+</div>
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<!-- CART SUMMARY -->
+<div class="col-lg-4">
+
+<div class="card cart-summary border-0 shadow-sm p-4">
+
+<h5 class="fw-bold mb-3">Bill Details</h5>
+
+<div class="d-flex justify-content-between mb-2">
+<span>Item Total</span>
+<span>₹{{ total_price }}</span>
+</div>
+
+<div class="d-flex justify-content-between mb-2">
+<span>Delivery Fee</span>
+<span>₹40</span>
+</div>
+
+<div class="d-flex justify-content-between mb-3">
+<span>Taxes</span>
+<span>₹10</span>
+</div>
+
+<hr>
+
+<div class="d-flex justify-content-between fw-bold mb-3">
+<span>Total</span>
+<span>₹{{ total_price|add:50 }}</span>
+</div>
+
+<button class="checkout-btn"><a href="{% url 'checkout' %}">
+Proceed to Checkout</a>
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+{% else %}
+
+<div class="text-center mt-5">
+
+<img src="{% static 'images/empty_cart.png' %}" width="200">
+
+<h4 class="mt-3">Your cart is empty</h4>
+
+<p class="text-muted">Add delicious food to your cart</p>
+
+<a href="/" class="btn btn-warning">
+Browse Restaurants
+</a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

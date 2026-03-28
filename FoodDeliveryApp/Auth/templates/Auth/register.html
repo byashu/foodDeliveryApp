@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+   
+    <div class="auth-container">
+        {% if error %}
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong class="text-danger">Error:- {{error}}</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endif %}
+   
+        <h2 class="text-center mb-4">Create Account</h2>
+
+
+        <form method="POST" action="{% url 'registeru' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">User Name</label>
+                <input type="text" class="form-control" placeholder="Enter username" required name="username">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="Enter your email" required name="email">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="Enter password" required name="password">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" class="form-control" placeholder="Confirm password" required name="cpassword">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Register</button>
+
+            <p class="switch mt-3 text-center">
+                Already have an account?
+                <a href="{% url 'loginu' %}">Login</a>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ food.name }} | Restaurants{% endblock %}
+
+{% block content %}
+
+<style>
+/* ---------- HEADER ---------- */
+.food-header {
+  background: linear-gradient(135deg, #fc8019, #ff9f45);
+  color: white;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+/* ---------- RESTAURANT CARD ---------- */
+.restaurant-card {
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.restaurant-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.restaurant-icon {
+  width: 55px;
+  height: 55px;
+  background: #ffe6d5;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.open-badge {
+  background: #48c479;
+}
+
+.closed-badge {
+  background: #e43b4f;
+}
+</style>
+
+<div class="container mt-4">
+
+  <!-- ========= HEADER ========= -->
+  <div class="food-header mb-5">
+    <h3 class="fw-bold mb-1">{{ food.name }}</h3>
+    <p class="mb-0">Restaurants delivering your favorite food</p>
+  </div>
+
+  <!-- ========= RESTAURANT LIST ========= -->
+  <div class="row g-4">
+
+    {% for restaurant in restaurants %}
+    <div class="col-md-4 col-sm-6">
+    <a href="{% url 'restaurant_menu' restaurant.id %}" style="text-decoration:none">
+      <div class="card restaurant-card border-0 shadow-sm h-100">
+        <div class="card-body">
+
+          <div class="d-flex align-items-center mb-3">
+            <div class="restaurant-icon me-3">
+              🍽️
+            </div>
+
+            <div>
+              <h5 class="fw-semibold mb-1">{{ restaurant.name }}</h5>
+              <p class="text-muted small mb-0">{{ restaurant.address }}</p>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-3">
+
+            {% if restaurant.is_open %}
+              <span class="badge open-badge px-3 py-2">Open Now</span>
+            {% else %}
+              <span class="badge closed-badge px-3 py-2">Closed</span>
+            {% endif %}
+
+            <span class="text-muted small">30–40 mins</span>
+          </div>
+
+        </div>
+      </div>
+    </a>
+    </div>
+    {% empty %}
+      <p class="text-center text-muted">No restaurants available for this food.</p>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Swiggy | Order Food Online{% endblock %}
+
+{% block content %}
+
+<div id="homeCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+  <div class="carousel-inner rounded-4 shadow">
+    <div class="carousel-item active">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" class="d-block w-100 hero-img">
+      <div class="carousel-caption text-start">
+        <h2 class="fw-bold">Delicious Burgers</h2>
+        <p>Order hot & fresh burgers near you</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3" class="d-block w-100 hero-img">
+      <div class="carousel-caption">
+        <h2 class="fw-bold">Cheesy Pizzas</h2>
+        <p>Flat discounts today</p>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a" class="d-block w-100 hero-img">
+      <div class="carousel-caption text-end">
+        <h2 class="fw-bold">Biryani & Combos</h2>
+        <p>Authentic taste delivered fast</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CATEGORIES ================= -->
+{% if categories %}
+<div class="container mb-5">
+  <h4 class="fw-bold mb-4">What's on your mind?</h4>
+  <div class="d-flex gap-4 overflow-auto pb-2">
+    {% for cat in categories %}
+    <a href="{% url 'category_food' cat.id %}" class="text-decoration-none text-dark text-center">
+      <div class="category-circle shadow-sm mx-auto mb-2">
+        {% if cat.image %}
+        <img src="{{ cat.image.url }}" class="category-img">
+        {% else %}
+        <span style="font-size:30px">🍽️</span>
+        {% endif %}
+      </div>
+      <small class="fw-semibold">{{ cat.name }}</small>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<!-- ================= FOOD ITEMS ================= -->
+<div class="container mb-5">
+  <h4 class="fw-bold mb-4">Best Food Items</h4>
+
+  <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-4">
+    {% for food in foods %}
+    <div class="col">
+      <a href="{% url 'food_restaurants' food.id %}" class="text-decoration-none text-dark">
+      <div class="card food-card h-100 border-0 shadow-sm">
+        <img src="{{ food.image.url }}" class="card-img-top food-img">
+        <div class="card-body text-center">
+          <h6 class="fw-semibold text-truncate mb-1">{{ food.name }}</h6>
+          <p class="text-muted mb-2">
+            {% if food.is_veg %}<span class="veg-badge"></span>{% else %}<span class="nonveg-badge"></span>{% endif %}
+            &nbsp; ₹{{ food.price }}
+          </p>
+          <button class="btn btn-sm btn-warning w-100 fw-semibold">View Restaurant</button>
+        </div>
+      </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
